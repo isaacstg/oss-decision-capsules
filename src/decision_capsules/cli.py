@@ -12,7 +12,7 @@ from .render import render_json, render_markdown
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="oss-capsule",
+        prog="decision-capsule",
         description="Create a portable maintainer decision capsule from JSON input.",
     )
     parser.add_argument("input", type=Path, help="Path to a decision capsule JSON file.")

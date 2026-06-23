@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/isaacstg/oss-decision-capsules/schema/decision-capsule.schema.json",
-  "title": "OSS Decision Capsule",
-  "description": "A portable record of an open source maintainer decision.",
+  "$id": "https://github.com/isaacstg/decision-capsules/schema/decision-capsule.schema.json",
+  "title": "Decision Capsule",
+  "description": "A portable record of a maintainer decision.",
   "type": "object",
   "required": ["repo", "subject", "decision", "rationale"],
   "additionalProperties": false,

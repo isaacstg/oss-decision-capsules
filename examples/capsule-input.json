@@ -1,10 +1,10 @@
 {
-  "repo": "isaacstg/oss-decision-capsules",
+  "repo": "isaacstg/decision-capsules",
   "subject": "PR #18: Harden workflow permissions",
   "decision": "request-changes",
   "rationale": "The workflow hardening is directionally correct, but the release job still needs package publishing permissions documented explicitly.",
   "evidence": [
-    "https://github.com/isaacstg/oss-decision-capsules/pull/18",
+    "https://github.com/isaacstg/decision-capsules/pull/18",
     "SECURITY.md#workflow-permissions"
   ],
   "risks": ["security", "release"],

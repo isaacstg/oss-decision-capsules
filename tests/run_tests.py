@@ -4,16 +4,16 @@ import json
 import tempfile
 from pathlib import Path
 
-from oss_decision_capsules.capsule import DecisionCapsule
-from oss_decision_capsules.capsule import validate_payload_shape
-from oss_decision_capsules.cli import main
-from oss_decision_capsules.github_importer import capsule_from_github_export
-from oss_decision_capsules.render import render_markdown
+from decision_capsules.capsule import DecisionCapsule
+from decision_capsules.capsule import validate_payload_shape
+from decision_capsules.cli import main
+from decision_capsules.github_importer import capsule_from_github_export
+from decision_capsules.render import render_markdown
 
 
 def sample_payload():
     return {
-        "repo": "isaacstg/oss-decision-capsules",
+        "repo": "isaacstg/decision-capsules",
         "subject": "PR #1",
         "decision": "request-changes",
         "rationale": "Needs a clearer release boundary.",
@@ -65,12 +65,12 @@ def test_github_importer_creates_draft_capsule():
         {
             "number": 18,
             "title": "Harden workflow permissions",
-            "html_url": "https://github.com/isaacstg/oss-decision-capsules/pull/18",
+            "html_url": "https://github.com/isaacstg/decision-capsules/pull/18",
             "pull_request": {},
             "labels": [{"name": "security"}, {"name": "release"}],
             "updated_at": "2026-06-23T19:50:00Z",
         },
-        repo="isaacstg/oss-decision-capsules",
+        repo="isaacstg/decision-capsules",
         decision="needs-security-review",
     )
 
@@ -89,7 +89,7 @@ def test_cli_imports_github_export(tmp_path=None):
                 {
                     "number": 7,
                     "title": "Document release process",
-                    "html_url": "https://github.com/isaacstg/oss-decision-capsules/issues/7",
+                    "html_url": "https://github.com/isaacstg/decision-capsules/issues/7",
                     "labels": [{"name": "documentation"}],
                     "updated_at": "2026-06-23T19:51:00Z",
                 }
@@ -103,7 +103,7 @@ def test_cli_imports_github_export(tmp_path=None):
                     str(source),
                     "--from-github-export",
                     "--repo",
-                    "isaacstg/oss-decision-capsules",
+                    "isaacstg/decision-capsules",
                     "--output",
                     str(output),
                 ]

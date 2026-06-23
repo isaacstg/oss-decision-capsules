@@ -1,6 +1,6 @@
 # Use Cases
 
-OSS Decision Capsules works best when a maintainer needs to preserve the reasoning behind a decision, not just the final outcome.
+Decision Capsules works best when a maintainer needs to preserve the reasoning behind a decision, not just the final outcome.
 
 ## Pull request review
 

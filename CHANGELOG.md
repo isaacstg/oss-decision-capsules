@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0
+
+- Rename project, package, CLI, schema links, and documentation to Decision Capsules.
+- Rename Python module to `decision_capsules`.
+- Rename CLI command to `decision-capsule`.
+
 ## v0.2.0
 
 - Add draft capsule generation from GitHub issue and pull request JSON exports.

@@ -1,5 +1,5 @@
 {
-  "repo": "isaacstg/oss-decision-capsules",
+  "repo": "isaacstg/decision-capsules",
   "subject": "Workflow permission hardening",
   "decision": "needs-security-review",
   "rationale": "The change narrows default workflow permissions, but the publishing path must be reviewed separately before the project relies on it for releases.",

@@ -33,9 +33,9 @@ schema/decision-capsule.schema.json
 The CLI can turn a GitHub issue or pull request JSON export into a draft capsule:
 
 ```bash
-PYTHONPATH=src python -m oss_decision_capsules examples/github-pr-export.json \
+PYTHONPATH=src python -m decision_capsules examples/github-pr-export.json \
   --from-github-export \
-  --repo isaacstg/oss-decision-capsules \
+  --repo isaacstg/decision-capsules \
   --decision needs-security-review \
   --markdown
 ```

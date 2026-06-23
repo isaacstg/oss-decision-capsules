@@ -1,8 +1,8 @@
-# OSS Decision Capsules
+# Decision Capsules
 
-OSS Decision Capsules is a tiny, portable format and CLI for recording maintainer decisions in open source projects.
+Decision Capsules is a tiny, portable format and CLI for recording maintainer decisions in open source projects.
 
-[![CI](https://github.com/isaacstg/oss-decision-capsules/actions/workflows/ci.yml/badge.svg)](https://github.com/isaacstg/oss-decision-capsules/actions/workflows/ci.yml)
+[![CI](https://github.com/isaacstg/decision-capsules/actions/workflows/ci.yml/badge.svg)](https://github.com/isaacstg/decision-capsules/actions/workflows/ci.yml)
 
 Instead of only summarizing an issue or pull request, it creates a small "decision capsule" that captures:
 
@@ -18,7 +18,7 @@ The goal is to make assisted maintainership more auditable. Automation can help 
 
 ## Why this is different
 
-Most maintainer automation tries to label, summarize, or close work items. OSS Decision Capsules focuses on the moment where a maintainer makes a judgment: accept, reject, defer, request changes, mark security-sensitive, or ship in a release. That decision often disappears into comments, chats, and memory. Capsules preserve the reasoning in a lightweight format.
+Most maintainer automation tries to label, summarize, or close work items. Decision Capsules focuses on the moment where a maintainer makes a judgment: accept, reject, defer, request changes, mark security-sensitive, or ship in a release. That decision often disappears into comments, chats, and memory. Capsules preserve the reasoning in a lightweight format.
 
 ## Install
 
@@ -29,21 +29,21 @@ python -m pip install .
 ## Quick start
 
 ```bash
-PYTHONPATH=src python -m oss_decision_capsules examples/capsule-input.json --markdown
+PYTHONPATH=src python -m decision_capsules examples/capsule-input.json --markdown
 ```
 
 Validate a capsule without rendering it:
 
 ```bash
-PYTHONPATH=src python -m oss_decision_capsules examples/capsule-input.json --check
+PYTHONPATH=src python -m decision_capsules examples/capsule-input.json --check
 ```
 
 Create a draft capsule from exported GitHub issue or pull request JSON:
 
 ```bash
-PYTHONPATH=src python -m oss_decision_capsules examples/github-pr-export.json \
+PYTHONPATH=src python -m decision_capsules examples/github-pr-export.json \
   --from-github-export \
-  --repo isaacstg/oss-decision-capsules \
+  --repo isaacstg/decision-capsules \
   --decision needs-security-review \
   --markdown
 ```
@@ -52,12 +52,12 @@ PYTHONPATH=src python -m oss_decision_capsules examples/github-pr-export.json \
 
 ```json
 {
-  "repo": "isaacstg/oss-decision-capsules",
+  "repo": "isaacstg/decision-capsules",
   "subject": "PR #18: Harden workflow permissions",
   "decision": "request-changes",
   "rationale": "The workflow hardening is directionally correct, but the release job still needs package publishing permissions documented explicitly.",
   "evidence": [
-    "https://github.com/isaacstg/oss-decision-capsules/pull/18",
+    "https://github.com/isaacstg/decision-capsules/pull/18",
     "SECURITY.md#workflow-permissions"
   ],
   "risks": ["security", "release"],

@@ -1,5 +1,5 @@
 {
-  "repo": "isaacstg/oss-decision-capsules",
+  "repo": "isaacstg/decision-capsules",
   "subject": "v0.1.0 release readiness",
   "decision": "ship",
   "rationale": "The initial CLI, Markdown renderer, schema, and dependency-free tests are present. The remaining importer work can follow in later minor releases.",

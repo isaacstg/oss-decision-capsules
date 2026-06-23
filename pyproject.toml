@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "oss-decision-capsules"
-version = "0.2.0"
-description = "Portable decision capsules for open source maintainership."
+name = "decision-capsules"
+version = "0.3.0"
+description = "Portable decision capsules for maintainer workflows."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-authors = [{ name = "Isaac", email = "hello@example.com" }]
-keywords = ["open-source", "maintainers", "governance", "provenance"]
+authors = [{ name = "Isaac", email = "50997746+isaacstg@users.noreply.github.com" }]
+keywords = ["maintainers", "governance", "provenance", "cli"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
@@ -21,4 +21,4 @@ classifiers = [
 ]
 
 [project.scripts]
-oss-capsule = "oss_decision_capsules.cli:main"
+decision-capsule = "decision_capsules.cli:main"
