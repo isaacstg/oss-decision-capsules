@@ -27,3 +27,17 @@ The canonical schema lives at:
 ```text
 schema/decision-capsule.schema.json
 ```
+
+## GitHub export importer
+
+The CLI can turn a GitHub issue or pull request JSON export into a draft capsule:
+
+```bash
+PYTHONPATH=src python -m oss_decision_capsules examples/github-pr-export.json \
+  --from-github-export \
+  --repo isaacstg/oss-decision-capsules \
+  --decision needs-security-review \
+  --markdown
+```
+
+The importer preserves the item URL, labels, title, and updated timestamp. It maps known labels such as `security`, `release`, `documentation`, and `performance` into capsule risk tags.

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.0
+
+- Add draft capsule generation from GitHub issue and pull request JSON exports.
+
 ## v0.1.1
 
 - Add schema-backed capsule validation through `--check`.
