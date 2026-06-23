@@ -1,0 +1,17 @@
+{
+  "repo": "isaacstg/oss-decision-capsules",
+  "subject": "Workflow permission hardening",
+  "decision": "needs-security-review",
+  "rationale": "The change narrows default workflow permissions, but the publishing path must be reviewed separately before the project relies on it for releases.",
+  "evidence": [
+    ".github/workflows/ci.yml",
+    "SECURITY.md"
+  ],
+  "risks": ["security", "release"],
+  "next_actions": [
+    "Document required release permissions",
+    "Keep CI permissions read-only by default",
+    "Review token scope before adding publish automation"
+  ],
+  "created_at": "2026-06-23T19:46:00+02:00"
+}

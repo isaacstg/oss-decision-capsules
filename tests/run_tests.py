@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 
 from oss_decision_capsules.capsule import DecisionCapsule
+from oss_decision_capsules.capsule import validate_payload_shape
 from oss_decision_capsules.cli import main
 from oss_decision_capsules.render import render_markdown
 
@@ -45,8 +46,23 @@ def test_cli_writes_markdown():
         assert "Decision Capsule" in output.read_text(encoding="utf-8")
 
 
+def test_validation_reports_missing_required_fields():
+    errors = validate_payload_shape({"decision": "ship"})
+    assert "Missing required field: repo" in errors
+    assert "Missing required field: rationale" in errors
+
+
+def test_cli_check_mode_accepts_valid_capsule():
+    with tempfile.TemporaryDirectory() as directory:
+        source = Path(directory) / "capsule.json"
+        source.write_text(json.dumps(sample_payload()), encoding="utf-8")
+        assert main([str(source), "--check"]) == 0
+
+
 if __name__ == "__main__":
     test_capsule_digest_is_stable()
     test_markdown_contains_human_checklist()
     test_cli_writes_markdown()
+    test_validation_reports_missing_required_fields()
+    test_cli_check_mode_accepts_valid_capsule()
     print("ok")

@@ -1,0 +1,18 @@
+{
+  "repo": "isaacstg/oss-decision-capsules",
+  "subject": "v0.1.0 release readiness",
+  "decision": "ship",
+  "rationale": "The initial CLI, Markdown renderer, schema, and dependency-free tests are present. The remaining importer work can follow in later minor releases.",
+  "evidence": [
+    "tests/run_tests.py",
+    "README.md#quick-start",
+    "schema/decision-capsule.schema.json"
+  ],
+  "risks": ["release", "docs"],
+  "next_actions": [
+    "Tag v0.1.0",
+    "Publish release notes",
+    "Open importer and template roadmap issues"
+  ],
+  "created_at": "2026-06-23T19:45:00+02:00"
+}

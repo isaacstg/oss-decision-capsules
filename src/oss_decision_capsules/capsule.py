@@ -26,6 +26,28 @@ KNOWN_RISKS = {
 }
 
 
+def validate_payload_shape(payload: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    for field in ("repo", "subject", "decision", "rationale"):
+        if not str(payload.get(field, "")).strip():
+            errors.append(f"Missing required field: {field}")
+
+    decision = str(payload.get("decision", "")).strip().lower()
+    if decision and decision not in KNOWN_DECISIONS:
+        errors.append(f"Unknown decision '{decision}'.")
+
+    risks = [str(risk).strip().lower() for risk in payload.get("risks", [])]
+    unknown_risks = sorted(set(risks) - KNOWN_RISKS)
+    if unknown_risks:
+        errors.append(f"Unknown risk tags: {', '.join(unknown_risks)}")
+
+    for field in ("evidence", "risks", "next_actions"):
+        if field in payload and not isinstance(payload[field], list):
+            errors.append(f"Field must be an array: {field}")
+
+    return errors
+
+
 @dataclass(frozen=True)
 class DecisionCapsule:
     repo: str
@@ -39,15 +61,12 @@ class DecisionCapsule:
 
     @classmethod
     def from_payload(cls, payload: dict[str, Any]) -> "DecisionCapsule":
+        errors = validate_payload_shape(payload)
+        if errors:
+            raise ValueError("; ".join(errors))
+
         decision = str(payload.get("decision", "")).strip().lower()
-        if decision not in KNOWN_DECISIONS:
-            raise ValueError(f"Unknown decision '{decision}'. Expected one of: {sorted(KNOWN_DECISIONS)}")
-
         risks = tuple(str(risk).strip().lower() for risk in payload.get("risks", []))
-        unknown_risks = sorted(set(risks) - KNOWN_RISKS)
-        if unknown_risks:
-            raise ValueError(f"Unknown risk tags: {unknown_risks}")
-
         created_at = payload.get("created_at") or datetime.now(timezone.utc).isoformat()
         return cls(
             repo=str(payload.get("repo", "")).strip(),
