@@ -1,0 +1,11 @@
+{
+  "number": 18,
+  "title": "Harden workflow permissions",
+  "html_url": "https://github.com/isaacstg/oss-decision-capsules/pull/18",
+  "pull_request": {},
+  "labels": [
+    { "name": "security" },
+    { "name": "release" }
+  ],
+  "updated_at": "2026-06-23T19:50:00Z"
+}

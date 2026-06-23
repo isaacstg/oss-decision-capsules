@@ -38,6 +38,16 @@ Validate a capsule without rendering it:
 PYTHONPATH=src python -m oss_decision_capsules examples/capsule-input.json --check
 ```
 
+Create a draft capsule from exported GitHub issue or pull request JSON:
+
+```bash
+PYTHONPATH=src python -m oss_decision_capsules examples/github-pr-export.json \
+  --from-github-export \
+  --repo isaacstg/oss-decision-capsules \
+  --decision needs-security-review \
+  --markdown
+```
+
 ## Example
 
 ```json
@@ -61,7 +71,7 @@ PYTHONPATH=src python -m oss_decision_capsules examples/capsule-input.json --che
 ## Roadmap
 
 - schema-aware editor integrations
-- GitHub issue and pull request importer
+- GitHub issue and pull request API importer
 - assisted rationale drafting
 - release decision bundles
 - security-sensitive decision template
